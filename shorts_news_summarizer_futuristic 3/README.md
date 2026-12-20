@@ -1,3 +1,7 @@
+# visit
+
+https://shorts-news-summarizer-futuristic-3.netlify.app/
+
 # News Summarisation Using Shorts
 
 A responsive public-facing website powered by the existing Python AI pipeline. It accepts supported video URLs or uploaded audio/video files, transcribes speech, summarizes the content, extracts key takeaways, and lets visitors download a text briefing. The UI is built with HTML, CSS, and JavaScript; FastAPI serves the frontend and API.
