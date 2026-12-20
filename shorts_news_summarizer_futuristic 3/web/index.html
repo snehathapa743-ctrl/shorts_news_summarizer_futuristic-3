@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="Turn multiple short news videos into concise summaries in the language spoken in each video." />
+  <title>News Summarisation Using Shorts — Signal over noise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="News Summarisation Using Shorts home"><span class="brand-mark"><i></i><i></i><i></i></span><span>NEWS <b>SUMMARISATION</b> USING SHORTS</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#workspace">Workspace</a><a href="#archive">History</a></nav>
+    <div class="top-actions"><span class="guest-pill"><span class="status-dot"></span> GUEST MODE</span><a class="nav-cta" href="#workspace">Start summarizing <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL NEWS SIGNAL</div>
+        <h1>Less scrolling.<br><span>More knowing.</span></h1>
+        <p class="hero-subtitle">Turn spoken news videos into clear, concise briefings. Get the story, key takeaways, and full transcript — without the noise.</p>
+        <div class="hero-buttons"><a class="button button-primary" href="#workspace">Summarize a video <span>↘</span></a><a class="text-link" href="#how-it-works">Explore the workflow <span>→</span></a></div>
+        <div class="trust-row"><span class="mini-check">✓</span> No account required <span class="trust-divider"></span><span class="mini-check">✓</span> Language follows the audio</div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Illustration of a news signal being summarized">
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-core"><div class="core-glyph">S<span>·</span>B</div><div class="core-ring"></div></div>
+        <div class="float-card card-top"><span class="card-label">LIVE TRANSCRIPT</span><div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="card-foot">VOICE → TEXT</span></div>
+        <div class="float-card card-bottom"><span class="card-label">SIGNAL EXTRACTED</span><strong>01:42 <small>saved</small></strong><div class="tiny-progress"><i></i></div><span class="card-foot">SUMMARY READY</span></div>
+        <div class="visual-caption"><span class="status-dot"></span> INTELLIGENCE, IN BRIEF</div>
+      </div>
+      <div class="hero-bottomline"><span>01 / INPUT</span><span class="line"></span><span>02 / TRANSCRIBE</span><span class="line"></span><span>03 / UNDERSTAND</span></div>
+    </section>
+
+    <section class="workspace section-wrap" id="workspace">
+      <div class="section-heading reveal"><div><div class="eyebrow">THE BRIEFING DESK / 001</div><h2>Bring the story.<br><span>We’ll find the signal.</span></h2></div><p>Paste a supported video link or upload media you have permission to use. Your summary stays in the language spoken in the audio.</p></div>
+      <div class="workspace-grid">
+        <section class="panel input-panel reveal" aria-labelledby="inputHeading">
+          <div class="panel-head"><div><span class="panel-index">01</span><h3 id="inputHeading">Add your source</h3></div><span class="panel-status"><span class="status-dot"></span> READY</span></div>
+          <div class="source-switch" role="tablist" aria-label="Source type"><button class="source-tab active" id="linkTab" role="tab" aria-selected="true">↗ Video link</button><button class="source-tab" id="uploadTab" role="tab" aria-selected="false">↑ Upload media</button></div>
+          <div id="linkPane" class="source-pane"><label for="videoUrl">VIDEO LINKS <span class="field-label-note">UP TO 10 · ONE LINK PER LINE</span></label><div class="url-field url-field-multiple"><span>↗</span><textarea id="videoUrl" rows="4" placeholder="Paste one YouTube Shorts or supported video link per line…" autocomplete="url"></textarea><button id="pasteButton" class="paste-button" type="button">PASTE</button></div><p class="field-hint">Paste up to 10 links at once, one per line. Each video gets its own summary in its detected spoken language. Links must be publicly accessible.</p></div>
+          <div id="uploadPane" class="source-pane hidden"><label for="mediaFile">VIDEO OR AUDIO FILE</label><label class="dropzone" id="dropzone" for="mediaFile"><input id="mediaFile" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,audio/mpeg,audio/wav,audio/mp4,audio/aac,audio/ogg,.m4a,.mkv"><span class="upload-icon">↑</span><strong>Drop a file here or <em>browse</em></strong><small>MP4, MOV, MKV, WebM, MP3, WAV, M4A · up to 200 MB</small><span id="fileName" class="file-name">No file selected</span></label><p class="field-hint">Only upload content you have permission to process.</p></div>
+          <div class="settings-row"><div class="setting"><label for="modelSize">SPEECH MODEL</label><select id="modelSize"><option value="tiny" selected>Tiny · faster</option><option value="base">Base · balanced</option><option value="small">Small · more accurate</option></select></div><div class="setting"><label for="summaryLength">BRIEF LENGTH <span id="lengthValue">90 words</span></label><input id="summaryLength" type="range" min="40" max="180" step="10" value="90"></div></div>
+          <button id="summarizeButton" class="button button-primary button-full"><span class="button-icon">✳</span> Generate my briefing <span class="button-arrow">↗</span></button>
+          <div class="privacy-note"><span>◈</span><span><b>Guest-friendly by design.</b> No account needed. Your history is saved in this browser on this device.</span></div>
+          <div id="errorBox" class="error-box hidden" role="alert"></div>
+        </section>
+
+        <section class="panel result-panel reveal" aria-labelledby="resultHeading">
+          <div class="panel-head"><div><span class="panel-index">02</span><h3 id="resultHeading">Your briefing</h3></div><span class="result-badge" id="resultBadge">AWAITING SOURCE</span></div>
+          <div id="emptyState" class="empty-state"><div class="empty-art"><div class="empty-ring ring-one"></div><div class="empty-ring ring-two"></div><div class="empty-center">S<span>·</span>B</div><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span></div><h4>Your next story,<br><span>made clear.</span></h4><p>Your summary, key takeaways, and transcript will appear here after processing.</p><div class="empty-steps"><span>01 TRANSCRIBE</span><span>02 SUMMARIZE</span><span>03 REVIEW</span></div></div>
+          <div id="loadingState" class="loading-state hidden"><div class="loader-orb"><span></span></div><div class="loading-kicker">PROCESSING YOUR SOURCE</div><h4 id="loadingTitle">Listening for the signal…</h4><p id="loadingMessage">Transcribing spoken audio. Longer videos may take a few minutes.</p><div class="loading-track"><span></span></div><div class="loading-foot"><span class="status-dot"></span> KEEP THIS TAB OPEN</div></div>
+          <div id="resultsState" class="results-state hidden"><div id="singleResult"><div class="result-meta"><span id="resultLanguage">LANGUAGE DETECTED</span><span id="resultSource" class="result-source"></span></div><div class="summary-block"><div class="result-section-label"><span>THE SHORT VERSION</span><span class="label-line"></span><button id="copySummary" class="icon-button" title="Copy summary" aria-label="Copy summary">▢</button></div><p id="summaryText" class="summary-text"></p></div><div class="keypoints-block"><div class="result-section-label"><span>KEY TAKEAWAYS</span><span class="label-line"></span></div><ol id="keyPoints" class="key-points"></ol></div><div class="transcript-block"><button id="transcriptToggle" class="transcript-toggle" aria-expanded="false"><span>VIEW FULL TRANSCRIPT</span><span class="toggle-chevron">＋</span></button><div id="transcriptText" class="transcript-text hidden"></div></div><div class="result-actions"><button id="downloadTxt" class="button button-primary">↓ Download briefing</button><button id="newBriefing" class="button button-secondary">＋ New briefing</button></div></div><div id="batchResults" class="batch-results hidden"></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works"><div class="section-heading reveal"><div><div class="eyebrow">BUILT FOR CLARITY</div><h2>From noise to <span>knowledge.</span></h2></div><p>A focused workflow that transforms spoken content into something you can scan, understand, and keep.</p></div><div class="steps-grid"><article class="step-card reveal"><span class="step-number">01 / INPUT</span><div class="step-icon">↗</div><h3>Drop in a source</h3><p>Start with a supported public video link or upload a video or audio file from your device.</p><span class="step-line"></span></article><article class="step-card reveal"><span class="step-number">02 / LISTEN</span><div class="step-icon waveform-icon"><i></i><i></i><i></i><i></i><i></i></div><h3>Speech becomes text</h3><p>Speech recognition detects the spoken language and creates a transcript to work from.</p><span class="step-line"></span></article><article class="step-card reveal"><span class="step-number">03 / DISTILL</span><div class="step-icon">✳</div><h3>Keep what matters</h3><p>Read the short explanation and key points, then open the transcript for the full context.</p><span class="step-line"></span></article></div></section>
+
+    <section class="archive-section section-wrap" id="archive"><div class="archive-heading"><div><div class="eyebrow">YOUR LOCAL ARCHIVE / 002</div><h2>Recently <span>briefed.</span></h2></div><button id="clearHistory" class="text-link clear-history">Clear history <span>×</span></button></div><div id="historyList" class="history-list"><div class="history-empty">Your recent briefings will appear here on this device.</div></div><p class="archive-footnote">History is stored locally in this browser. Clearing browser data may remove it.</p></section>
+
+    <section class="closing-cta section-wrap"><div class="cta-grid"><div><div class="eyebrow">STAY CURIOUS. STAY INFORMED.</div><h2>The world moves fast.<br><span>Get the point.</span></h2></div><a class="button button-primary" href="#workspace">Create a briefing <span>↗</span></a></div></section>
+  </main>
+  <footer class="footer section-wrap"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>NEWS <b>SUMMARISATION</b> USING SHORTS</span></a><span class="footer-note">SIGNAL OVER NOISE. BUILT FOR THE CURIOUS.</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
