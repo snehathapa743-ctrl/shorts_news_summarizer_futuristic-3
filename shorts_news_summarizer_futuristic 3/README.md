@@ -27,7 +27,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open [**http://127.0.0.1:8000**](https://shorts-news-summarizer-futuristic-3.netlify.app/) in your browser.
+Open (https://shorts-news-summarizer-futuristic-3.netlify.app/) in your browser.
 
 For media compatibility, install FFmpeg if it is not already available. On macOS with Homebrew:
 
