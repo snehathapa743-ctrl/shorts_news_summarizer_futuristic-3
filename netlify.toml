@@ -1,0 +1,4 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "shorts_news_summarizer_futuristic 3/web"
